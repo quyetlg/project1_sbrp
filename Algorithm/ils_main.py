@@ -1,7 +1,5 @@
 """Main Algorithm: Iterated Local Search (ILS) for SBRP.
 
-Python implementation ported from the project's main C++ solver (code_solver.cpp).
-
 Algorithm Overview:
   1. Compute theoretical bus lower bound k = ceil(total_passengers / capacity).
   2. For a fixed number of buses k:
@@ -318,7 +316,7 @@ def solve(
     time_limit: float = 10.0,
     seed: int = 42,
 ) -> SBRPSolution:
-    """Solve SBRP with Stage-1 Iterated Local Search (ported from code_solver.cpp)."""
+    """Solve SBRP with Stage-1 Iterated Local Search (ILS)."""
     t0 = time.perf_counter()
     deadline = t0 + max(0.5, time_limit)
     rng = random.Random(seed)
@@ -380,7 +378,7 @@ def solve(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Main ILS SBRP Solver (ported from code_solver.cpp)")
+    parser = argparse.ArgumentParser(description="Main ILS SBRP Solver")
     parser.add_argument("--input", "-i", required=True, help="Path to input .in/.inp file")
     parser.add_argument("--output", "-o", required=True, help="Path to output .out file")
     parser.add_argument("--time-limit", "-t", type=float, default=10.0)
