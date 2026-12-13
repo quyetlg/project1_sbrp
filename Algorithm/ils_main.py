@@ -1,8 +1,6 @@
 """Main Algorithm: Iterated Local Search (ILS) for SBRP.
 
-Python implementation faithful to the core Stage-1 algorithm in Baitoanxebuyt/code_solver.cpp
-(Lewis & Smith-Miles, 2018 - "A Heuristic Algorithm for Finding Cost-Effective Solutions
-to Real-World School Bus Routing Problems").
+Python implementation ported from the project's main C++ solver (code_solver.cpp).
 
 Algorithm Overview:
   1. Compute theoretical bus lower bound k = ceil(total_passengers / capacity).
@@ -267,7 +265,7 @@ def _perturb_covering(
     cur_assign: List[int],
     rng: random.Random,
 ) -> Tuple[List[int], Dict[int, int]]:
-    """Lewis & Smith-Miles makeNewCovering perturbation: drop a few stops and re-cover."""
+    """Covering perturbation (makeNewCovering): drop a few stops and re-cover."""
     used_stops = sorted(set(cur_assign))
     # Identify non-required stops (can be replaced by another feasible stop)
     removable = [
@@ -320,7 +318,7 @@ def solve(
     time_limit: float = 10.0,
     seed: int = 42,
 ) -> SBRPSolution:
-    """Solve SBRP with Stage-1 Iterated Local Search (Lewis & Smith-Miles 2018)."""
+    """Solve SBRP with Stage-1 Iterated Local Search (ported from code_solver.cpp)."""
     t0 = time.perf_counter()
     deadline = t0 + max(0.5, time_limit)
     rng = random.Random(seed)
@@ -382,7 +380,7 @@ def solve(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Main ILS SBRP Solver (Lewis & Smith-Miles 2018)")
+    parser = argparse.ArgumentParser(description="Main ILS SBRP Solver (ported from code_solver.cpp)")
     parser.add_argument("--input", "-i", required=True, help="Path to input .in/.inp file")
     parser.add_argument("--output", "-o", required=True, help="Path to output .out file")
     parser.add_argument("--time-limit", "-t", type=float, default=10.0)

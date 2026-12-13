@@ -240,7 +240,7 @@ def calc_route_drive_dist(inst: SBRPInstance, stops: Sequence[int]) -> float:
 
 
 def calc_penalized_route_cost(inst: SBRPInstance, route_time: float) -> float:
-    """Lewis & Smith-Miles (2018) penalized cost for a single route."""
+    """Penalized cost for a single route exceeding max_journey_time_sec."""
     m_t = inst.max_journey_time_sec
     if route_time <= m_t + EPS:
         return route_time

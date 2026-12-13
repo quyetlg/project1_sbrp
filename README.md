@@ -21,7 +21,7 @@ project1_sbrp/
 │   └── PROBLEM.md                       # Mô tả bài toán SBRP, ràng buộc, mô hình MILP, Input/Output
 ├── Algorithm/
 │   ├── common.py                        # Cấu trúc dữ liệu, parser nhanh (NumPy), evaluator, Set Cover & 2-Opt
-│   ├── ils_main.py                      # Thuật toán chính (Python port từ code_solver.cpp - ILS, Lewis 2018)
+│   ├── ils_main.py                      # Thuật toán chính (chuyển thể sang Python từ code_solver.cpp)
 │   ├── greedy_nearest_neighbor.py       # Greedy 1: Max-Coverage Set Cover + Farthest-First Nearest Neighbor
 │   ├── greedy_savings.py                # Greedy 2: Min-Walk Set Cover + Open-Start Clarke-Wright Savings
 │   ├── tool_ortools_routing.py          # Tool 1: Google OR-Tools Routing Solver (Open-Start VRP + GLS)
@@ -155,7 +155,7 @@ python Benchmark/compare_versions.py --base Benchmark/results/v1_baseline.csv --
 
 | Nhóm | Tệp mã nguồn | Ý tưởng chính |
 | :--- | :--- | :--- |
-| **Thuật toán chính** | `Algorithm/ils_main.py` | Iterated Local Search (Lewis & Smith-Miles 2018): duyệt từ cận dưới số xe $k_{\min}$, BFD + Local Search (2-Opt, Relocate, Swap) + Nhiễu tập phủ điểm dừng (`makeNewCovering`). |
+| **Thuật toán chính** | `Algorithm/ils_main.py` | Iterated Local Search (chuyển thể từ `code_solver.cpp` của dự án): duyệt từ cận dưới số xe $k_{\min}$, BFD + Local Search (2-Opt, Relocate, Swap) + Nhiễu tập phủ điểm dừng (`makeNewCovering`). |
 | **Greedy 1** | `Algorithm/greedy_nearest_neighbor.py` | Max-Coverage Set Cover + Farthest-First Nearest Neighbor (khởi tạo từ điểm xa trường nhất, lấp đầy sức chứa để giảm số xe) + Bus Consolidation + 2-Opt. |
 | **Greedy 2** | `Algorithm/greedy_savings.py` | Min-Walk Set Cover + Open-Start Clarke-Wright Savings ($\text{saving}(u,v) = t(u,0) - t(u,v)$) + Bus Consolidation + 2-Opt. |
 | **Tool 1** | `Algorithm/tool_ortools_routing.py` | Google OR-Tools `RoutingModel` (mô hình hóa tuyến open-start bằng nút ảo, phạt cố định lớn cho mỗi xe để tối ưu lexicographic + Guided Local Search). |

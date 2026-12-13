@@ -44,7 +44,7 @@ Cho tập điểm dừng $V_1 = \{0, 1, \dots, |V_1|-1\}$ (với $0$ là **trư�
      $$T_r = \sum_{j=1}^{l-1} t_{\text{drive}}(v_j, v_{j+1}) + t_{\text{drive}}(v_l, 0) + \sum_{j=1}^{l} \left(t_{\text{stop}} + t_{\text{pass}} \cdot w_{r, v_j}\right)$$
    - Ràng buộc cứng:
      $$T_r \le 60 \cdot m_t \quad (\text{giây}), \quad \forall r \in \{1, \dots, K\}$$
-   - Trong quá trình tìm kiếm (penalty relaxation), nếu tuyến vượt quá giới hạn $M_T = 60 \cdot m_t$, hàm phạt quá thời gian theo Lewis & Smith-Miles (2018) được tính:
+   - Trong quá trình tìm kiếm (penalty relaxation), nếu tuyến vượt quá giới hạn $M_T = 60 \cdot m_t$, hàm phạt quá thời gian được tính:
      $$\text{cost}(T_r) = \begin{cases} T_r & \text{nếu } T_r \le M_T \\ M_T + M_T \cdot (1 + T_r - M_T) & \text{nếu } T_r > M_T \end{cases}$$
 
 ---
