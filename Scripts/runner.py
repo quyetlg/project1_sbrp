@@ -107,7 +107,7 @@ def run_benchmark(
 
     for suite_name, inp_path in tests:
         test_id = f"{suite_name}_{inp_path.stem}"
-        print(f"--- Loading {test_id} ({inp_path.name}) ---")
+        print(f"--- Loading {test_id} ({inp_path.name}) ---", flush=True)
         inst = load_instance(inp_path)
 
         # Evaluate oracle if available
@@ -203,7 +203,8 @@ def run_benchmark(
             print(
                 f"  {algo_name:<24s} | feas={str(m['feasible']):<5s} | "
                 f"buses={m['num_buses']:>2}/{inst.min_buses_lower_bound:<2} | "
-                f"time={m['total_service_time']:>8.1f}s | rt={runtime:>5.2f}s | oracle={verdict}"
+                f"time={m['total_service_time']:>8.1f}s | rt={runtime:>5.2f}s | oracle={verdict}",
+                flush=True,
             )
 
     csv_path = bench_root_p / "results" / f"{version}.csv"

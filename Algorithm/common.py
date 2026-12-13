@@ -602,18 +602,22 @@ def insert_into_route(route: Route, pos: int, stop_id: int, weight: int) -> None
         route.weights.insert(pos, weight)
 
 
-def try_reduce_buses(inst: SBRPInstance, sol: SBRPSolution) -> SBRPSolution:
+def try_reduce_buses(inst: SBRPInstance, sol: SBRPSolution, max_sec: float = 1.5) -> SBRPSolution:
     """Attempt to eliminate routes (smallest load first) by redistributing stops/weights."""
+    import time
+    deadline = time.perf_counter() + max_sec
     sol = sol.copy()
     sol.clean_empty_routes()
     m_t = inst.max_journey_time_sec
 
     improved = True
-    while improved and len(sol.routes) > inst.min_buses_lower_bound:
+    while improved and len(sol.routes) > inst.min_buses_lower_bound and time.perf_counter() < deadline:
         improved = False
         # Sort routes by passenger load ascending to try eliminating lightest route first
         order = sorted(range(len(sol.routes)), key=lambda i: sol.routes[i].total_passengers)
         for r_idx in order:
+            if time.perf_counter() >= deadline:
+                break
             victim = sol.routes[r_idx]
             others = [r.copy() for i, r in enumerate(sol.routes) if i != r_idx]
             # Try reinserting all (stop, weight) items from victim (allowing split if needed)
